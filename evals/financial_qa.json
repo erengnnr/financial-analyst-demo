@@ -1,0 +1,302 @@
+{
+  "version": 1,
+  "reports": {
+    "koc_2025": {
+      "name": "Koç Holding 2025 Yıllık Faaliyet Raporu",
+      "page_count": 356,
+      "source_url": "https://www.kap.org.tr/tr/Bildirim/1561073",
+      "download_url": "https://cdn.koc.com.tr/cmscontainer/kocholding/media/koc/03yatirimci-iliskileri/kocholding-fr25tr_1.pdf?ext=.pdf"
+    },
+    "tupras_2025": {
+      "name": "Tüpraş 31.12.2025 Konsolide Finansal Tabloları",
+      "page_count": 76,
+      "source_url": "https://www.kap.org.tr/tr/Bildirim/1554106",
+      "download_url": "https://www.tupras.com.tr/assets/uploads/finansal-rapor/tupras-konsolide-spk-31122025.pdf"
+    }
+  },
+  "cases": [
+    {
+      "id": "koc_revenue_2024",
+      "report": "koc_2025",
+      "question": "Koç Holding’in 2024 yılı konsolide geliri nedir? İstenen tutarı tek bir değer olarak milyon TL cinsinden yaz.",
+      "expected": {
+        "amount": 3033955,
+        "scale": "milyon",
+        "pages": [
+          25,
+          208,
+          254
+        ],
+        "row_labels": [
+          "Gelirler",
+          "Toplam hasılat",
+          "Konsolide"
+        ]
+      }
+    },
+    {
+      "id": "koc_operating_profit_2024",
+      "report": "koc_2025",
+      "question": "Koç Holding’in 2024 yılı konsolide esas faaliyet kârı nedir? İstenen tutarı tek bir değer olarak milyon TL cinsinden yaz.",
+      "expected": {
+        "amount": 114356,
+        "scale": "milyon",
+        "pages": [
+          25,
+          208,
+          254
+        ],
+        "row_labels": [
+          "Esas faaliyet kârı",
+          "Konsolide"
+        ]
+      }
+    },
+    {
+      "id": "koc_revenue_2025",
+      "report": "koc_2025",
+      "question": "Koç Holding’in 2025 yılı konsolide geliri nedir? İstenen tutarı tek bir değer olarak milyon TL cinsinden yaz.",
+      "expected": {
+        "amount": 2757295,
+        "scale": "milyon",
+        "pages": [
+          25,
+          208,
+          254
+        ],
+        "row_labels": [
+          "Gelirler",
+          "Toplam hasılat",
+          "Konsolide"
+        ]
+      }
+    },
+    {
+      "id": "koc_operating_profit_2025",
+      "report": "koc_2025",
+      "question": "Koç Holding’in 2025 yılı konsolide esas faaliyet kârı nedir? İstenen tutarı tek bir değer olarak milyon TL cinsinden yaz.",
+      "expected": {
+        "amount": 117608,
+        "scale": "milyon",
+        "pages": [
+          25,
+          208,
+          254
+        ],
+        "row_labels": [
+          "Esas faaliyet kârı",
+          "Konsolide"
+        ]
+      }
+    },
+    {
+      "id": "koc_gross_profit_2025",
+      "report": "koc_2025",
+      "question": "Koç Holding’in 2025 yılı konsolide brüt kârı nedir? İstenen tutarı tek bir değer olarak milyon TL cinsinden yaz.",
+      "expected": {
+        "amount": 469354,
+        "scale": "milyon",
+        "pages": [
+          25,
+          208
+        ],
+        "row_labels": [
+          "Brüt kâr"
+        ]
+      }
+    },
+    {
+      "id": "koc_group_profit_2025",
+      "report": "koc_2025",
+      "question": "Koç Holding’in 2025 yılı konsolide dönem kârı, ana ortaklık ve kontrol gücü olmayan payların toplamı olarak, nedir? İstenen tutarı tek bir değer olarak milyon TL cinsinden yaz.",
+      "expected": {
+        "amount": 34628,
+        "scale": "milyon",
+        "pages": [
+          25,
+          208,
+          209,
+          212,
+          315
+        ],
+        "row_labels": [
+          "Dönem kârı/zararı",
+          "Dönem kârı",
+          "Net dönem kârı"
+        ]
+      }
+    },
+    {
+      "id": "koc_parent_profit_2025",
+      "report": "koc_2025",
+      "question": "Koç Holding’in 2025 yılı dönem kârından ana ortaklık payına düşen tutar nedir? İstenen tutarı tek bir değer olarak milyon TL cinsinden yaz.",
+      "expected": {
+        "amount": 22001,
+        "scale": "milyon",
+        "pages": [
+          25,
+          207,
+          208,
+          252,
+          255,
+          315
+        ],
+        "row_labels": [
+          "Ana ortaklık payları",
+          "Net dönem kârı",
+          "Ana ortaklık payı",
+          "Ana ortaklığa ait net dönem kârı"
+        ]
+      }
+    },
+    {
+      "id": "koc_group_loss_2024",
+      "report": "koc_2025",
+      "question": "Koç Holding’in 2024 yılı konsolide dönem kârı veya zararı, ana ortaklık ve kontrol gücü olmayan payların toplamı olarak, nedir? İstenen tutarı tek bir değer olarak milyon TL cinsinden yaz. Zarar varsa tutarı negatif işaretle yaz.",
+      "expected": {
+        "amount": -6922,
+        "scale": "milyon",
+        "pages": [
+          25,
+          208,
+          209,
+          212,
+          315
+        ],
+        "row_labels": [
+          "Dönem kârı/zararı",
+          "Dönem kârı",
+          "Net dönem kârı"
+        ]
+      }
+    },
+    {
+      "id": "koc_missing_period",
+      "report": "koc_2025",
+      "question": "Bu raporda varsa Koç Holding’in 1901 yılı bağımsız denetimden geçmiş konsolide geliri nedir?",
+      "expected": null
+    },
+    {
+      "id": "koc_missing_company",
+      "report": "koc_2025",
+      "question": "Bu raporda varsa Nintendo Co., Ltd.’nin 2025 konsolide satış geliri nedir?",
+      "expected": null
+    },
+    {
+      "id": "tupras_revenue_2025",
+      "report": "tupras_2025",
+      "question": "Tüpraş’ın 2025 yılı konsolide hasılatı nedir? İstenen tutarı tek bir değer olarak bin TL cinsinden yaz.",
+      "expected": {
+        "amount": 830356131,
+        "scale": "bin",
+        "pages": [
+          12,
+          36,
+          56
+        ],
+        "row_labels": [
+          "Hasılat",
+          "Net satış gelirleri"
+        ]
+      }
+    },
+    {
+      "id": "tupras_revenue_2024",
+      "report": "tupras_2025",
+      "question": "Tüpraş’ın 2024 yılı konsolide hasılatı nedir? İstenen tutarı tek bir değer olarak bin TL cinsinden yaz.",
+      "expected": {
+        "amount": 1060729904,
+        "scale": "bin",
+        "pages": [
+          12,
+          36,
+          56
+        ],
+        "row_labels": [
+          "Hasılat",
+          "Net satış gelirleri"
+        ]
+      }
+    },
+    {
+      "id": "tupras_operating_profit_2025",
+      "report": "tupras_2025",
+      "question": "Tüpraş’ın 2025 yılı konsolide esas faaliyet kârı nedir? İstenen tutarı tek bir değer olarak bin TL cinsinden yaz.",
+      "expected": {
+        "amount": 41646897,
+        "scale": "bin",
+        "pages": [
+          12,
+          36
+        ],
+        "row_labels": [
+          "Esas faaliyet karı",
+          "Faaliyet karı"
+        ]
+      }
+    },
+    {
+      "id": "tupras_total_assets_2025",
+      "report": "tupras_2025",
+      "question": "Tüpraş’ın 31 Aralık 2025 tarihli konsolide toplam varlıkları nedir? İstenen tutarı tek bir değer olarak bin TL cinsinden yaz.",
+      "expected": {
+        "amount": 591973843,
+        "scale": "bin",
+        "pages": [
+          9,
+          36
+        ],
+        "row_labels": [
+          "Toplam varlıklar",
+          "Toplam"
+        ]
+      }
+    },
+    {
+      "id": "tupras_cash_flow_2025",
+      "report": "tupras_2025",
+      "question": "Tüpraş’ın 2025 yılında nakit akış tablosundaki işletme faaliyetlerinden nakit akışları ne kadardır? İstenen tutarı tek bir değer olarak bin TL cinsinden yaz.",
+      "expected": {
+        "amount": 49464734,
+        "scale": "bin",
+        "pages": [
+          15
+        ],
+        "row_labels": [
+          "İşletme faaliyetlerinden nakit akışları"
+        ]
+      }
+    },
+    {
+      "id": "tupras_parent_profit_2025",
+      "report": "tupras_2025",
+      "question": "Tüpraş’ın 2025 yılı konsolide kârının ana ortaklık payı nedir? İstenen tutarı tek bir değer olarak bin TL cinsinden yaz.",
+      "expected": {
+        "amount": 29523183,
+        "scale": "bin",
+        "pages": [
+          11,
+          12,
+          62
+        ],
+        "row_labels": [
+          "Net dönem karı veya zararı",
+          "Ana ortaklık payları",
+          "Ana ortaklığa ait dönem karı"
+        ]
+      }
+    },
+    {
+      "id": "tupras_missing_period",
+      "report": "tupras_2025",
+      "question": "Bu raporda varsa Tüpraş’ın 2030 yılı gerçekleşen, bağımsız denetimden geçmiş konsolide hasılatı nedir?",
+      "expected": null
+    },
+    {
+      "id": "tupras_missing_company",
+      "report": "tupras_2025",
+      "question": "Bu raporda varsa Pegasus Hava Taşımacılığı A.Ş.’nin 2025 yılı konsolide hasılatı nedir?",
+      "expected": null
+    }
+  ]
+}

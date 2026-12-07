@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Analyst — Finansal raporlar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+    <link rel="stylesheet" href="assets/analyst.css">
+    <script src="assets/analyst.js" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="./">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5h16M7 16v-3m5 3v-5m5 5V8"/>
+                        <path class="brand-trend" d="m5 9 4-3 3 1 6-4m-3 0h3v3"/>
+                    </svg>
+                </span>
+                Analyst
+            </a>
+            <div class="topbar-end">
+                <span class="api-status" id="api-status" data-state="loading" role="status">API kontrol ediliyor</span>
+                <span class="api-status" id="ollama-status" data-state="loading" role="status">Ollama kontrol ediliyor</span>
+                <a class="docs-link" href="docs">API dokümanı
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M13 5h6v6m0-6-8 8m5 1v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1h4"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </header>
+    <main class="shell">
+        <header class="intro">
+            <h1>Finansal rapor analizi</h1>
+            <p>Şirket raporlarına soru sor ve finansal göstergeleri dönemler arasında karşılaştır.</p>
+            <a class="workspace-jump source-link" href="#analysis-area">Analiz alanına geç <span aria-hidden="true">↓</span></a>
+        </header>
+        <div class="workspace">
+            <aside class="sidebar" aria-labelledby="reports-heading">
+                <div class="sidebar-heading">
+                    <h2 id="reports-heading">Raporlar</h2>
+                    <button id="refresh-reports" class="quiet-button" type="button">Yenile</button>
+                </div>
+                <div id="report-list" class="report-list" aria-label="Kayıtlı raporlar">
+                    <p class="muted">Raporlar yükleniyor…</p>
+                </div>
+                <form id="upload-form" class="upload">
+                    <label for="report-file" class="upload-title">
+                        <span class="upload-icon" aria-hidden="true">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 16V4m-4 4 4-4 4 4M5 15v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4"/>
+                            </svg>
+                        </span>
+                        PDF yükle
+                    </label>
+                    <input id="report-file" name="file" type="file" accept="application/pdf,.pdf" required>
+                    <button class="secondary-button" type="submit">Raporu ekle</button>
+                </form>
+                <form id="official-form" class="upload official-form">
+                    <h2>Resmî rapor bul</h2>
+                    <label for="official-company">Şirket</label>
+                    <select id="official-company" name="company">
+                        <option value="KCHOL">Koç Holding · KCHOL</option>
+                        <option value="ASELS">ASELSAN · ASELS</option>
+                    </select>
+                    <p id="official-company-status" class="muted" role="status" hidden></p>
+                    <label for="official-year">Rapor yılı</label>
+                    <input id="official-year" name="year" type="number" min="1900" max="2100" step="1" required>
+                    <label for="official-type">Rapor türü</label>
+                    <select id="official-type" name="report_type">
+                        <option value="annual_activity">Yıllık faaliyet raporu</option>
+                        <option value="annual_financial">Yıllık konsolide finansal rapor</option>
+                        <option value="q1_activity">1. çeyrek faaliyet raporu</option>
+                        <option value="q2_activity">2. çeyrek faaliyet raporu</option>
+                        <option value="q3_activity">3. çeyrek faaliyet raporu</option>
+                        <option value="q1_financial">3 aylık konsolide finansal rapor</option>
+                        <option value="q2_financial">6 aylık konsolide finansal rapor</option>
+                        <option value="q3_financial">9 aylık konsolide finansal rapor</option>
+                    </select>
+                    <button class="secondary-button" type="submit">Rapor ara</button>
+                </form>
+                <div id="official-results" class="official-results" aria-live="polite"></div>
+            </aside>
+            <section id="analysis-area" class="main-panel" aria-label="Analiz çalışma alanı">
+                <div id="report-context" class="report-context">
+                    <span class="report-context-icon" aria-hidden="true">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Zm0 0v5h5M9 13h6m-6 4h6"/>
+                        </svg>
+                    </span>
+                    <div class="report-context-copy">
+                        <span class="muted">Seçili rapor</span>
+                        <strong id="selected-report">Henüz rapor seçilmedi</strong>
+                        <div id="selected-source" class="selected-source" hidden></div>
+                    </div>
+                </div>
+                <div class="tool-switch" aria-label="Analiz türü">
+                    <button type="button" class="mode-button" aria-pressed="true" aria-controls="question-panel" data-mode="question">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M7 19H4l1.4-4A7 7 0 0 1 4 11a8 8 0 0 1 8-8 8 8 0 0 1 0 16H7Zm2-8h6m-6 3h4"/>
+                        </svg>
+                        Rapora soru sor
+                    </button>
+                    <button type="button" class="mode-button" aria-pressed="false" aria-controls="comparison-panel" data-mode="comparison">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M4 19h16M7 16V9m5 7V5m5 11v-5"/>
+                        </svg>
+                        Dönem karşılaştır
+                    </button>
+                    <button type="button" class="mode-button" aria-pressed="false" aria-controls="research-panel" data-mode="research">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+                            <circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/>
+                        </svg>
+                        Şirket araştır
+                    </button>
+                </div>
+                <p id="action-status" class="notice" role="status" hidden></p>
+                <p id="action-error" class="notice notice-error" role="alert" hidden></p>
+                <section id="question-panel" class="tool-panel" aria-label="Rapora soru sor">
+                    <form id="question-form">
+                        <fieldset id="question-controls" disabled>
+                            <label for="question">Soru</label>
+                            <textarea id="question" name="question" rows="3" required
+                                placeholder="Örn. Koç Holding’in 2025 yılı konsolide gelirleri ne kadardır?"></textarea>
+                            <button class="primary-button" type="submit">Soruyu gönder <span aria-hidden="true">→</span></button>
+                        </fieldset>
+                    </form>
+                    <div id="question-result" class="result" aria-live="polite"></div>
+                </section>
+                <section id="comparison-panel" class="tool-panel" aria-label="Dönem karşılaştır" hidden>
+                    <form id="comparison-form">
+                        <fieldset id="comparison-controls" disabled>
+                            <p id="comparison-period" class="muted" hidden></p>
+                            <div class="fields">
+                                <label class="wide-field">Gösterge
+                                    <select id="metric" name="metric">
+                                        <option value="revenue">Konsolide gelir</option>
+                                        <option value="operating_profit">Esas faaliyet kârı</option>
+                                        <option value="gross_margin">Brüt kâr marjı</option>
+                                        <option value="operating_margin">Esas faaliyet kâr marjı</option>
+                                        <option value="net_margin">Net kâr marjı</option>
+                                    </select>
+                                </label>
+                                <label>Başlangıç yılı
+                                    <input id="base-year" name="base_year" type="number" min="1900" max="2100" placeholder="2024" required>
+                                </label>
+                                <label>Sonraki yıl
+                                    <input id="current-year" name="current_year" type="number" min="1900" max="2100" placeholder="2025" required>
+                                </label>
+                                <label id="comparison-manual-period" class="wide-field" hidden>Dönem kapsamı
+                                    <select id="period-end-month" name="period_end_month">
+                                        <option value="12">Tam yıl</option>
+                                        <option value="9">İlk 9 ay</option>
+                                        <option value="6">İlk 6 ay</option>
+                                        <option value="3">İlk 3 ay</option>
+                                    </select>
+                                </label>
+                                <label>Sayı biçimi
+                                    <select name="number_format">
+                                        <option value="tr">Türkçe (1.234,56)</option>
+                                        <option value="en">İngilizce (1,234.56)</option>
+                                    </select>
+                                </label>
+                                <label>Para birimi
+                                    <select name="currency">
+                                        <option value="">Rapordan belirle</option>
+                                        <option value="TRY">TRY · Türk lirası</option>
+                                        <option value="USD">USD · ABD doları</option>
+                                        <option value="EUR">EUR · Euro</option>
+                                        <option value="GBP">GBP · Sterlin</option>
+                                    </select>
+                                </label>
+                            </div>
+                            <button class="primary-button" type="submit">Karşılaştır <span aria-hidden="true">→</span></button>
+                        </fieldset>
+                    </form>
+                    <div id="comparison-result" class="result" aria-live="polite"></div>
+                </section>
+                <section id="research-panel" class="tool-panel" aria-label="Şirket araştır" hidden>
+                    <form id="research-form">
+                        <fieldset id="research-controls">
+                            <label for="research-question">Sorun</label>
+                            <textarea id="research-question" name="question" rows="3" maxlength="500" required
+                                placeholder="Örn. Şişecam’ın 2025 hasılatı ne kadar?"></textarea>
+                            <div class="comparison-export-actions">
+                                <button id="research-answer" class="primary-button" type="submit">Soruyu yanıtla <span aria-hidden="true">→</span></button>
+                                <button class="secondary-button" type="submit">Finansalları incele</button>
+                                <button id="research-sources-only" class="secondary-button" type="submit">Raporları bul</button>
+                                <button id="research-discover" class="secondary-button" type="submit">KAP’tan güncelle</button>
+                            </div>
+                        </fieldset>
+                    </form>
+                    <div id="research-result" class="result" aria-live="polite"></div>
+                </section>
+            </section>
+        </div>
+    </main>
+    <dialog id="delete-report-dialog" class="report-dialog" aria-labelledby="delete-report-title"
+        aria-describedby="delete-report-note">
+        <form method="dialog">
+            <h2 id="delete-report-title">Rapor silinsin mi?</h2>
+            <p id="delete-report-name" class="report-dialog-name"></p>
+            <p id="delete-report-note" class="muted">Raporun uygulamadaki kaydı ve arama dizini silinecek.</p>
+            <div class="report-dialog-actions">
+                <button class="secondary-button" type="submit" value="cancel" autofocus>Vazgeç</button>
+                <button class="secondary-button danger-button" type="submit" value="delete">Raporu sil</button>
+            </div>
+        </form>
+    </dialog>
+</body>
+</html>

@@ -1,0 +1,31 @@
+[project]
+name = "financial-analyst"
+version = "0.2.0"
+description = "Local financial report Q&A and verified period comparisons"
+readme = "README.md"
+authors = [
+    { name = "erengnnr" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi[standard]>=0.149.0",
+    "fonttools>=4.68.0",
+    "httpx[socks]>=0.28.1",
+    "langgraph>=1.0,<2",
+    "mcp>=1.27,<2",
+    "pypdf>=7.1.1",
+    "python-multipart>=0.0.32",
+]
+
+[project.scripts]
+financial-analyst = "financial_analyst:main"
+financial-analyst-mcp = "financial_analyst.mcp_server:main"
+
+[build-system]
+requires = ["uv_build>=0.11.32,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+]
