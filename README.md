@@ -2,7 +2,7 @@
 
 **BIST şirketleri için kaynaklı finansal rapor analizi.** Şirket adını veya BIST kodunu yaz, raporu bul ve sonuçtan ilgili **PDF sayfasına ve tablo satırına** git. Analyst, finansal tablo verilerini Python ile doğrular ve genel rapor sorularını yerel Ollama ile yanıtlar.
 
-[39 saniyelik demoyu izle](docs/media/analyst-aselsan-demo.mp4) · [Yerelde çalıştır](#kurulum-ve-çalıştırma) · [Mimariyi incele](docs/ARCHITECTURE.md)
+[39 saniyelik demoyu izle](docs/media/analyst-aselsan-demo.mp4) · [Kullanılan teknolojiler](#kullanılan-teknolojiler) · [Yerelde çalıştır](#kurulum-ve-çalıştırma)
 
 [![ASELSAN finansal inceleme demosu. 2025 ve 2026 ilk dokuz ay göstergeleri ve kaynaklı değerlendirme.](docs/media/analyst-demo-preview.webp)](docs/media/analyst-aselsan-demo.mp4)
 
@@ -25,6 +25,24 @@ Karşılaştırma, aynı rapordaki iki dokuz aylık sütunu 30 Eylül 2026 satı
 3. **Sonucu incele.** FastAPI arayüzünde göstergeleri karşılaştır, kaynak satırlarını aç, borç ve nakdi incele veya karşılaştırmayı CSV olarak indir. Yerel MCP istemcisinden de kayıtlı raporları listeleyebilir, arayabilir ve sorgulayabilirsin.
 
 [Mimari](docs/ARCHITECTURE.md) · [Dosya ve fonksiyon haritası](docs/CODE_MAP.md)
+
+## Kullanılan teknolojiler
+
+| Teknoloji | Projedeki görevi |
+| --- | --- |
+| **RAG ve Ollama** | `embeddinggemma` ile üretilen vektörlerin benzerliğini finansal terim ve yıl eşleşmeleriyle birleştirir. Bulunan rapor pasajları yerel `Qwen3 4B Instruct` modeline bağlam olarak verilir. |
+| **LangGraph** | PDF içe aktarma ve soru-cevap için iki ayrı akış yönetir. Soru akışı tabloyu kontrol eder, gerekirse kaynak arayıp yanıt üretir, alıntıyı doğrular ve hatada tek düzeltme dener. |
+| **FastAPI ve Pydantic** | Rapor yükleme, soru-cevap ve dönem karşılaştırması API’lerini sunar. İstek ve yanıt şemalarını doğrular, işlem adımlarını web arayüzüne aktarır. |
+| **Python, pypdf ve Decimal** | PDF metnini sayfa numarasıyla çıkarır. Dönem, para birimi ve ölçek doğrulandıktan sonra tutar ve marj farklarını `Decimal` ile hesaplar. |
+| **SQLite ve MCP** | SQLite rapor parçalarını, vektörlerini ve resmî kaynak bilgisini yerelde saklar. MCP aynı kayıtlar üzerinde listeleme, arama, soru-cevap ve karşılaştırma araçları sunar. |
+| **HTML, CSS ve JavaScript** | Rapor seçimi, kaynak alıntıları, PDF sayfa bağlantıları ve CSV çıktısı için web arayüzünü oluşturur. |
+
+## Bu projede öğrendiklerim
+
+- **RAG aramasını ölçerek iyileştirmek.** Finansal bir terimin ve yılın doğru sayfada birlikte geçmesi, yalnızca vektör benzerliğine göre geride kalan tabloyu öne çıkarabiliyor. Arama ve kaynak seçimini ayrı adımlar olarak gözlemlemeyi öğrendim.
+- **Model yanıtını kaynakla denetlemek.** Alıntıyı seçilen PDF pasajında aramayı, kanıt yetersizse bunu kullanıcıya belirtmeyi ve doğrulama adımını LangGraph’ta koşullu yönlendirmeyle yönetmeyi öğrendim.
+- **Finansal değerleri karşılaştırılabilir tutmak.** Aynı tablodaki 2025 ve 2026 ilk dokuz ay sütunlarını eşleştirip para birimi, ölçek ve satın alma gücü bilgisini sonuçla birlikte taşımayı öğrendim.
+- **Bir analiz işlevini birden fazla arayüze açmak.** Arama ve hesaplama katmanını FastAPI ve MCP üzerinden yeniden kullanmayı, açık API şemaları ve referans tutarlarla bu davranışı test etmeyi öğrendim.
 
 ## Kurulum ve çalıştırma
 
